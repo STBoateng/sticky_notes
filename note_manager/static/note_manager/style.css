@@ -1,0 +1,574 @@
+/* Stylesheet for the Sticky Notes application.
+   Creates a decorative chalkboard with colourful sticky
+   notes, handwritten text and accessible navigation. */
+
+
+/* HANDWRITING FONT */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+
+/* GENERAL PAGE STYLING */
+
+body {
+    --note-size: clamp(200px, 25vh, 280px);
+    --note-gap: 28px;
+    --board-padding: 20px;
+
+    background-color: #064c35;
+    background-image: url("Flower_Chalkboard.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 6vh 8vw 8vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    font-family: "Caveat", "Comic Sans MS", cursive;
+    color: #ffffff;
+}
+
+
+/* PAGE HEADER AND NAVIGATION */
+
+header {
+    text-align: center;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+}
+
+h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0 0 2px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* TOTAL NOTE COUNTER */
+
+.note-count,
+nav li:has(.note-count),
+nav li:not(:has(a)) {
+    order: -1;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #e3e9dc;
+}
+
+
+/* SCROLLABLE CHALKBOARD AREA */
+
+main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #91b5a5 transparent;
+    scrollbar-gutter: stable both-edges;
+}
+
+
+/* AUTOMATIC COMPLETE ROWS */
+
+body:has(.note-board) main {
+    container-type: size;
+    overflow: hidden;
+}
+
+
+/* STICKY NOTE BOARD */
+
+.note-board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: var(--note-gap);
+    padding: var(--board-padding) 0 0;
+    margin: 0;
+    box-sizing: border-box;
+
+    height: 100%;
+
+    height: min(
+        100cqh,
+        calc(
+            round(
+                down,
+                calc(
+                    100cqh - var(--board-padding)
+                    + var(--note-gap)
+                ),
+                calc(var(--note-size) + var(--note-gap))
+            )
+            - var(--note-gap)
+            + var(--board-padding)
+        )
+    );
+
+    min-height: min(
+        100cqh,
+        calc(var(--note-size) + var(--board-padding))
+    );
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #91b5a5 transparent;
+    scrollbar-gutter: stable both-edges;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--board-padding);
+}
+
+
+/* INDIVIDUAL STICKY NOTES */
+
+.sticky-note {
+    position: relative;
+    background-color: #b3c8ff;
+    color: #000000;
+    padding: 18px 5px 10px;
+    width: var(--note-size);
+    height: var(--note-size);
+    max-width: 100%;
+    box-sizing: border-box;
+    box-shadow: 3px 5px 5px #00000040;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+    scroll-snap-align: start;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+/* ALTERNATING STICKY NOTE COLOURS */
+
+.sticky-note:nth-child(8n + 1) {
+    background-color: #b3c8ff;
+}
+
+.sticky-note:nth-child(8n + 2) {
+    background-color: #fff69c;
+}
+
+.sticky-note:nth-child(8n + 3) {
+    background-color: #ffb3c0;
+}
+
+.sticky-note:nth-child(8n + 4) {
+    background-color: #c5fa9b;
+}
+
+.sticky-note:nth-child(8n + 5) {
+    background-color: #a5f5df;
+}
+
+.sticky-note:nth-child(8n + 6) {
+    background-color: #dfc1fa;
+}
+
+.sticky-note:nth-child(8n + 7) {
+    background-color: #ffbf9e;
+}
+
+.sticky-note:nth-child(8n + 8) {
+    background-color: #ffb8e8;
+}
+
+
+/* DECORATIVE MASKING TAPE */
+
+.sticky-note::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 28px;
+    background-color: #f3efd5bb;
+}
+
+
+/* STICKY NOTE HOVER EFFECT */
+
+@media (hover: hover) {
+    .sticky-note:hover {
+        transform: translateY(-3px);
+        box-shadow: 5px 8px 10px #00000050;
+    }
+}
+
+
+/* STICKY NOTE TITLES */
+
+.sticky-note h2 {
+    font-size: clamp(1rem, 1.3vw, 1.4rem);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.1;
+    height: 2.2em;
+    width: 70%;
+    margin: 0 auto;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+
+/* STICKY NOTE CONTENT */
+
+.sticky-note p {
+    font-size: clamp(0.85rem, 1vw, 1rem);
+    font-weight: 500;
+    line-height: 1.2;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 5px;
+    margin: 4px auto 5px;
+    text-align: center;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: #00000080 transparent;
+    scrollbar-gutter: stable;
+}
+
+
+/* EDIT AND DELETE LINKS */
+
+.note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.note-actions a {
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 2px 0;
+}
+
+.note-actions a:hover {
+    text-decoration: underline;
+}
+
+
+/* BUTTONS */
+
+.button,
+button {
+    display: inline-block;
+    background-color: #fff69c;
+    color: #064c35;
+    padding: 5px 18px;
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 2px 3px 4px #00000030;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.button:hover,
+button:hover {
+    background-color: #fffbc4;
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 6px #00000040;
+}
+
+
+/* CREATE, EDIT AND DELETE NOTE FORMS */
+
+form {
+    position: relative;
+    background-color: #fff69c;
+    color: #000000;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    box-sizing: border-box;
+    box-shadow: 3px 5px 5px #00000040;
+}
+
+
+/* INDIVIDUAL FORM COLOURS */
+
+.create-form {
+    background-color: #fff69c;
+}
+
+.edit-form {
+    background-color: #c5fa9b;
+}
+
+.delete-form {
+    background-color: #ffb3c0;
+}
+
+
+/* FORM MASKING TAPE */
+
+form::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: calc(50% - 20px);
+    width: 40px;
+    height: 32px;
+    background-color: #f3efd5bb;
+}
+
+
+/* FORM HEADINGS AND TEXT */
+
+form h2,
+.form-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 5px 0 20px;
+}
+
+form p {
+    font-size: 1.3rem;
+}
+
+label {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+
+/* FORM INPUT FIELDS */
+
+.form-field {
+    margin-bottom: 15px;
+}
+
+.field-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #555555;
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #000000;
+    background-color: #ffffff;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.helptext,
+.character-count,
+.char-count,
+.character-limit {
+    display: block;
+    font-size: 1rem;
+    color: #444444;
+    margin-top: 5px;
+}
+
+
+/* DELETE CONFIRMATION PAGE */
+
+.delete-message {
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 15px 0;
+}
+
+.delete-preview {
+    background-color: #ffffff50;
+    padding: 15px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-preview h3 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.delete-preview p {
+    font-size: 1.2rem;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.delete-warning {
+    color: #a52626;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 15px 0;
+}
+
+
+/* FORM BUTTONS */
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+form button,
+form .button {
+    background-color: #064c35;
+    color: #ffffff;
+}
+
+form button:hover,
+form .button:hover {
+    background-color: #043824;
+}
+
+form .delete-button,
+button.delete-button {
+    background-color: #a52626;
+    color: #ffffff;
+}
+
+form .delete-button:hover,
+button.delete-button:hover {
+    background-color: #7d1919;
+}
+
+.errorlist {
+    color: #a52626;
+    font-size: 1.1rem;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #ffffff;
+}
+
+
+/* PAGE FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* RESPONSIVE LAYOUT FOR SHORTER SCREENS */
+
+@media (max-height: 750px) {
+    body {
+        --note-size: 180px;
+        --note-gap: 24px;
+    }
+}
+
+
+/* RESPONSIVE LAYOUT FOR SMALLER SCREENS */
+
+@media (max-width: 768px), (max-height: 550px) {
+    body {
+        --note-size: 180px;
+        --note-gap: 25px;
+        padding: 5vh 8vw;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .sticky-note,
+    .button,
+    button {
+        transition: none;
+    }
+
+    .sticky-note:hover,
+    .button:hover,
+    button:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,51 @@
+{% load static %}
+
+<!-- Base template providing shared page structure and styling. -->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>{% block title %}Sticky Notes{% endblock %}</title>
+
+        <link rel="stylesheet" href="{% static 'note_manager/style.css' %}">
+    </head>
+
+    <body>
+
+        <!-- Page heading and navigation -->
+        <header>
+            <h1>My Sticky Notes</h1>
+
+            {% block navigation %}
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li>
+                        <a class="button" href="{% url 'note_create' %}">
+                            + Create New Note
+                        </a>
+                    </li>
+
+                    <li class="note-count">
+                        Total notes: {{ notes|length }}
+                    </li>
+                </ul>
+            </nav>
+            {% endblock %}
+        </header>
+
+        <!-- Main page content -->
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <!-- Footer information -->
+        <footer>
+            <p>My Sticky Notes &copy; 2026</p>
+        </footer>
+
+    </body>
+</html>

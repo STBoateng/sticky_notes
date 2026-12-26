@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+<!-- Displays all saved sticky notes on the noticeboard. -->
+
+{% block title %}My Sticky Notes{% endblock %}
+
+{% block content %}
+
+    <!-- Sticky note board -->
+    <section class="note-board" aria-label="Sticky notes">
+
+        {% for note in notes %}
+
+            <!-- Individual sticky note -->
+            <article class="sticky-note">
+
+                <h2>{{ note.title }}</h2>
+
+                <p>{{ note.content }}</p>
+
+                <!-- Note action links -->
+                <div class="note-actions">
+
+                    <a href="{% url 'note_update' note.pk %}"
+                       aria-label="Edit {{ note.title }}">
+                        <span aria-hidden="true">✎</span> Edit
+                    </a>
+
+                    <a href="{% url 'note_delete' note.pk %}"
+                       aria-label="Delete {{ note.title }}">
+                        <span aria-hidden="true">🗑</span> Delete
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <p>No notes yet. Create your first sticky note!</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

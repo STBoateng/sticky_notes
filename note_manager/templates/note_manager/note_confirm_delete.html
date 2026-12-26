@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Delete Note{% endblock %}
+
+{% block navigation %}
+{% endblock %}
+
+{% block content %}
+
+<!-- Confirm deletion before permanently removing a note. -->
+
+<form method="post" class="note-form delete-form">
+    {% csrf_token %}
+
+    <h2>Delete Sticky Note</h2>
+
+    <p class="delete-message">
+        Are you sure you want to delete this note?
+    </p>
+
+    <!-- Preview the note being deleted -->
+    <section class="delete-preview">
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content }}</p>
+    </section>
+
+    <p class="delete-warning">
+        This action cannot be undone.
+    </p>
+
+    <!-- Confirmation and cancellation controls -->
+    <div class="form-actions">
+        <button type="submit" class="delete-button">
+            Delete Note
+        </button>
+
+        <a class="button" href="{% url 'note_list' %}">
+            Cancel
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

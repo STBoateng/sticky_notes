@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        Edit Note
+    {% else %}
+        Create Note
+    {% endif %}
+{% endblock %}
+
+{% block navigation %}
+{% endblock %}
+
+{% block content %}
+
+<!-- Shared form for creating and editing sticky notes. -->
+
+<form method="post"
+      class="note-form {% if form.instance.pk %}edit-form{% else %}create-form{% endif %}">
+    {% csrf_token %}
+
+    <h2>
+        {% if form.instance.pk %}
+            Edit Sticky Note
+        {% else %}
+            Create Sticky Note
+        {% endif %}
+    </h2>
+
+    {{ form.non_field_errors }}
+
+    <!-- Title field and character limit -->
+    <div class="form-field">
+        <div class="field-heading">
+            <label for="{{ form.title.id_for_label }}">Title:</label>
+
+            <span class="character-limit">
+                Max. 30 characters
+            </span>
+        </div>
+
+        {{ form.title }}
+        {{ form.title.errors }}
+    </div>
+
+    <!-- Content field and character limit -->
+    <div class="form-field">
+        <div class="field-heading">
+            <label for="{{ form.content.id_for_label }}">Content:</label>
+
+            <span class="character-limit">
+                Max. 200 characters
+            </span>
+        </div>
+
+        {{ form.content }}
+        {{ form.content.errors }}
+    </div>
+
+    <!-- Form controls -->
+    <div class="form-actions">
+        <button type="submit">Save Note</button>
+
+        <a class="button" href="{% url 'note_list' %}">
+            Cancel
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

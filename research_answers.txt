@@ -1,0 +1,34 @@
+# Research Answers
+Django – Sticky Notes Application Part 1
+
+## Question 1
+
+**Conduct research to understand how HTTP applications preserve the state of an application across multiple request-response cycles, especially concerning user authentication and session management.**
+
+HTTP is a stateless protocol, meaning that each request sent from a client to a server is treated independently. The server does not automatically remember previous requests or recognise that they came from the same user.
+
+Imagine visiting a room within a building where you have adjusted the temperature and turned on the lights. When you leave and return, you would expect the room to be how you left it, rather than having to adjust everything again. This is similar to maintaining the state of an application.
+
+Therefore, the application needs a way of identifying the returning user. This could be compared to being given a numbered cloakroom ticket, which identifies your belongings without the attendant having to remember who you are.
+
+Web applications achieve this through cookies and sessions. When a user successfully logs into a Django application, Django normally stores session information on the server and sends a session ID to the browser, which is stored in a cookie. The browser includes this cookie in subsequent requests, allowing Django to identify the associated session and recognise the authenticated user.
+
+In practical terms, this allows an application to remember whether a user is logged in, the items in their shopping basket or their selected language and dark mode preferences during a session.
+
+Security measures, such as HTTPS, session expiry and secure cookie settings, help protect this information and reduce the risk of unauthorised access.
+
+## Question 2
+
+**Investigate and document the procedures for performing Django database migrations to a server-based relational database like MariaDB.**
+
+Continuing with the building metaphor, whilst maintaining 'state' is about remembering how we left a room, and 'data' is the furniture and belongings in the room (e.g. the saved titles and contents of my sticky notes), the database migrations are about changing the physical 'structure' of the room itself. 
+
+The Django model is like an architectural blueprint. If the blueprint changes, the physical building does not automatically change. Instructions must first be produced and then carried out to bring the building in line with the updated design.
+
+This is the purpose of Django migrations. Just as we might add, modify or remove rooms, migrations allow us to add, modify or remove parts of a database's structure. Examples include adding a creation date field, changing a note's title length limit or removing an unnecessary field.
+
+SQLite and MariaDB are both relational database management systems that organise data into tables. However, SQLite uses a local database file, whilst MariaDB operates as a database server.
+
+Before carrying out building work, we need to know the building's location, have permission to access it and have the appropriate tools. Similarly, Django requires an accessible MariaDB server, a database, authorised login credentials and a database driver, such as mysqlclient. The connection details and MySQL backend are configured within the DATABASES section of settings.py.
+
+The makemigrations command produces the instructions, whilst the migrate command applies them to the MariaDB database. The database should be backed up before significant changes and the application tested afterwards.
